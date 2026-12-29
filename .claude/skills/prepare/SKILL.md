@@ -7,7 +7,7 @@ description: Get texts and page images ready for transcribe, proofread or reconc
 
 ## The job folder
 
-Each text has a folder of its own, `work/NAME/`, which git ignores. Copy the user's
+Each text has a folder of its own, `text_data/NAME/`, which git ignores. Copy the user's
 files into it and never change the originals.
 
 | file | what it is |
@@ -20,7 +20,7 @@ files into it and never change the originals.
 
 ## Page images
 
-    python3 .claude/skills/prepare/scripts/page_images.py work/NAME --offset 0
+    python3 .claude/skills/prepare/scripts/page_images.py text_data/NAME --offset 0
 
 The folder numbers follow the page markers in the texts. If the markers give
 printed page numbers and the PDF starts elsewhere, pass
@@ -30,13 +30,11 @@ last page before anything else runs.
 If the user has a folder of pictures instead of a PDF, copy each one, as a JPEG, to
 `pages/0012/page.jpg` under its page number.
 
-Delete the images with `--clean` when the user is finished with the text.
-
 ## Changing a text
 
 Compare the texts with each other and with a few pages. Then say what you would
 change and why, and wait for the user's agreement before you apply it. Work on the
-copies in `work/NAME/`, with a script rather than by hand, and check afterwards
+copies in `text_data/NAME/`, with a script rather than by hand, and check afterwards
 that nothing else changed.
 
 Two texts line up when they have the same page markers, the same lines in the same
@@ -56,3 +54,14 @@ tool, start sub-agents with the same one-line prompt.
 Do not do a scribe's work yourself. After an interruption, run the job's script again: it
 lists the pages that are left. Try a failed page once more, then leave it and tell the
 user.
+
+## Cleaning up
+
+When the result is written, offer to clean up once the user is happy with it:
+
+    python3 .claude/skills/prepare/scripts/clean_up.py text_data/NAME
+
+This keeps the result, `report.tsv` and `notes.md`, and deletes the page images, the
+scribes' work, and the copies of the user's files. Nothing can be redone or changed in
+that job afterwards, so run it only when the user says so. If `base.txt` was changed
+during preparation, say that this version goes too.

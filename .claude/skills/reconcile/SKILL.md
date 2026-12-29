@@ -11,7 +11,7 @@ what `proofread` is for.
 
 ## 1. Set up the job
 
-Follow the `prepare` skill. You need `work/NAME/` with `base.txt`,
+Follow the `prepare` skill. You need `text_data/NAME/` with `base.txt`,
 `suggester.txt`, `image.pdf` and `notes.md`, both texts in the script of the page
 and with the same page markers.
 
@@ -26,7 +26,7 @@ and with the same page markers.
 
 ## 2. Find the disagreements
 
-    python3 .claude/skills/reconcile/scripts/reconcile.py diff work/NAME
+    python3 .claude/skills/reconcile/scripts/reconcile.py diff text_data/NAME
 
 Read what it prints before you go on.
 
@@ -44,7 +44,7 @@ item yourself. A page is done when it has a `verdicts.json`; `diff` lists what i
 
 ## 4. Write the result
 
-    python3 .claude/skills/reconcile/scripts/reconcile.py report work/NAME
+    python3 .claude/skills/reconcile/scripts/reconcile.py report text_data/NAME
 
 - `corrected.txt`: the base with every decision applied, to compare with the base
   in Meld.

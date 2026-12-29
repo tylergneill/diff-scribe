@@ -4,7 +4,7 @@
   proofread.py pages JOB [--pages 12-21,30]
   proofread.py report JOB
 
-JOB is a folder such as work/hjm/ holding base.txt, whose page markers stand on
+JOB is a folder such as text_data/hjm/ holding base.txt, whose page markers stand on
 lines of their own: === 12 ===, <p.12> or <12>.
 
 pages writes JOB/pages/0012/text.txt, the page's lines with their numbers, and

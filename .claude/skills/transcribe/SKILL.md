@@ -11,7 +11,7 @@ say that `proofread` or `reconcile` would cost less.
 
 ## 1. Set up the job
 
-Follow the `prepare` skill. You need `work/NAME/` with `image.pdf`, or the pictures
+Follow the `prepare` skill. You need `text_data/NAME/` with `image.pdf`, or the pictures
 themselves in the page folders, and `notes.md`.
 
 **Find out what the source is by looking.** The user need not say. Open the first page
@@ -34,7 +34,7 @@ the page to keep and which to leave out, and anything special about its layout.
 
 ## 2. Send out the scribes
 
-    python3 .claude/skills/transcribe/scripts/transcribe.py pages work/NAME
+    python3 .claude/skills/transcribe/scripts/transcribe.py pages text_data/NAME
 
 This lists the pages to do. Send out the scribes as `prepare` says, with this folder's
 `scribe.md`, the skill for the source, and `notes.md`. A page is done when it has a
@@ -49,7 +49,7 @@ For a text that matters, offer a second round: another scribe for each page, wit
 
 ## 3. Write the result
 
-    python3 .claude/skills/transcribe/scripts/transcribe.py report work/NAME
+    python3 .claude/skills/transcribe/scripts/transcribe.py report text_data/NAME
 
 - `transcription.txt`: all pages, under markers such as `=== 12 ===`. It can be the base
   or the suggester of another job.

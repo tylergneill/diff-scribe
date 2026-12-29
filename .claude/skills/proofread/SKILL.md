@@ -12,7 +12,7 @@ those.
 
 ## 1. Set up the job
 
-Follow the `prepare` skill. You need `work/NAME/` with `base.txt`, `image.pdf` and
+Follow the `prepare` skill. You need `text_data/NAME/` with `base.txt`, `image.pdf` and
 `notes.md`. The base needs page markers but may be in another script than the page.
 
 In `notes.md`, say in a few lines what the text is and how it was made, what its markup
@@ -23,7 +23,7 @@ To proofread the result of another job, make a new job folder with that job's
 
 ## 2. Send out the scribes
 
-    python3 .claude/skills/proofread/scripts/proofread.py pages work/NAME
+    python3 .claude/skills/proofread/scripts/proofread.py pages text_data/NAME
 
 This writes each page's `text.txt` and lists the pages to do. Send out the scribes as
 `prepare` says, with this folder's `scribe.md`, the `notes.md`, and the skill for the
@@ -32,7 +32,7 @@ it has a `checks.json`.
 
 ## 3. Write the result
 
-    python3 .claude/skills/proofread/scripts/proofread.py report work/NAME
+    python3 .claude/skills/proofread/scripts/proofread.py report text_data/NAME
 
 - `corrected.txt`: the base with the corrections made, to compare with the base in Meld.
 - `report.tsv`: every spot that a scribe checked, with its result. `corrected`: the text

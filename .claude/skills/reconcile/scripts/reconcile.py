@@ -4,7 +4,7 @@
   reconcile.py diff JOB [--pages 12-21,30]
   reconcile.py report JOB
 
-JOB is a folder such as work/hjm/ holding base.txt and suggester.txt. Both
+JOB is a folder such as text_data/hjm/ holding base.txt and suggester.txt. Both
 carry the same page markers, each on its own line: === 12 ===, <p.12> or <12>.
 
 diff writes JOB/pages/0012/diffs.json for every page where the texts disagree,

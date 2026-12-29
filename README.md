@@ -47,7 +47,7 @@ with what you have and what you want, for example:
 > Reconcile ~/texts/hjm.txt with the OCR in ~/texts/hjm_ocr.txt. The pages are in
 > ~/texts/hjm.pdf, which starts at printed page 41.
 
-Claude sets up a folder for the text under `work/`, asks about anything it needs
+Claude sets up a folder for the text under `text_data/`, asks about anything it needs
 to know, and proposes changes to your files before it makes any. The result is
 `corrected.txt`, to compare with your base in a diff viewer such as Meld
 (`transcription.txt` if there was no base), and `report.tsv`, which lists every
@@ -55,6 +55,10 @@ reading that was decided, checked or left in doubt.
 
 You need not say what kind of source it is. Claude looks at the pages, tells you what
 it takes them to be, and gives the agents the rules for reading that kind.
+
+When you are happy with a result, Claude can clean up its folder. The result, the report
+and your notes stay; the page images and the copies of your files go. All of `text_data/`
+is ignored by git.
 
 Every job uses one agent per page, so it does two pages first, and you see what a page
 costs before the rest go out.

@@ -4,7 +4,7 @@
   transcribe.py pages JOB [--pages 12-21,30]
   transcribe.py report JOB
 
-JOB is a folder such as work/hjm/ with page images in JOB/pages/0012/page.jpg.
+JOB is a folder such as text_data/hjm/ with page images in JOB/pages/0012/page.jpg.
 Scribes write transcription.txt beside each image (see ../scribe.md).
 
 report writes JOB/transcription.txt, all pages in order under markers of the form

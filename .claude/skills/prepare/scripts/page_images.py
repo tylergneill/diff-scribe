@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""Put page images from a PDF into a job's page folders, or remove them.
+"""Put page images from a PDF into a job's page folders.
 
   page_images.py JOB [--pages 12-21,30] [--offset -151]
-  page_images.py JOB --clean
 
 Writes JOB/pages/0012/page.jpg from JOB/image.pdf, 0012 being the number that
 the texts' page markers use. --offset is the PDF's page number minus that
 number: -151 when the PDF's first page is printed page 152.
 
 A scan is copied out of the PDF as it is stored; any other page is rendered at
-300 DPI. --clean deletes the images and the scribes' scratch folders.
+300 DPI.
 
 Needs poppler (brew install poppler).
 """
 
 import argparse
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -52,15 +50,7 @@ def main():
     ap.add_argument("job", type=Path)
     ap.add_argument("--pages", help="default: every page of the PDF")
     ap.add_argument("--offset", type=int, default=0)
-    ap.add_argument("--clean", action="store_true")
     args = ap.parse_args()
-
-    if args.clean:
-        for image in args.job.glob("pages/*/page.jpg"):
-            image.unlink()
-        for scratch in args.job.glob("pages/*/scratch"):
-            shutil.rmtree(scratch)
-        return
 
     pdf = args.job / "image.pdf"
     last = int(re.search(r"^Pages:\s+(\d+)", run("pdfinfo", pdf), re.M)[1])
