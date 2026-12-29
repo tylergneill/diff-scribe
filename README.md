@@ -3,19 +3,19 @@
 A Sanskrit-focused framework for using Claude to improve digital texts.
 
 It continues [sane-diff](https://github.com/tylergneill/sane-diff) and
-claude-sanskrit-scribe in one tool. **v0 is being designed: this README
-describes the plan, and nothing here runs yet.**
+claude-sanskrit-scribe in one tool. **v0 is in progress.** `prepare` and
+`reconcile` are there; the other skills listed below are planned.
 
 ## Three jobs
 
-What you hand over decides the job. Every job starts from page images; each
-further text means less for Claude to read closely.
+What you hand over decides the job. Each further text means less of the page for
+Claude to read.
 
-| | image | base | suggester | job | Claude's attention |
+| | image | base | suggester | job | when Claude looks at the page |
 |---|---|---|---|---|---|
-| 1 | ✓ | | | full-page transcription | the whole page (most tokens) |
-| 2 | ✓ | ✓ | | selective proofreading | the whole page, but writes only its corrections |
-| 3 | ✓ | ✓ | ✓ | diff reconciliation | only where the two texts disagree (fewest tokens) |
+| 1 | ✓ | | | `transcribe`: full-page transcription | everywhere (most tokens) |
+| 2 | ✓ | ✓ | | `proofread`: selective proofreading | where something in the base looks wrong |
+| 3 | ✓ | ✓ | ✓ | `reconcile`: diff reconciliation | where the two texts disagree (fewest tokens) |
 
 - The **image** is the source: a scanned edition, a manuscript, or pages
   captured from an online reader.
@@ -23,19 +23,43 @@ further text means less for Claude to read closely.
 - The **suggester** is a second, independent text of the same pages, such as
   an OCR.
 
-The jobs can follow one another. A transcription from job 1 can be the base
-or the suggester of job 3. Job 3 cannot see an error that both of its texts
-share, and job 2 can.
+In `proofread`, Claude reads the base, not the page. Only where it suspects that
+something is off does it zoom into the image, read that spot, and perhaps suggest
+a change.
+
+The jobs can follow one another. A transcription can be the base or the suggester
+of a reconciliation. Reconciling cannot find an error that both texts share;
+proofreading afterwards can.
 
 ## Using it
 
-Open Claude Code in this repository and say what you have and what you want.
-There are no make targets to learn and no config files to edit.
+You need [Claude Code](https://claude.com/claude-code), Python 3.9 or later, and
+poppler for the page images (`brew install poppler`).
 
-- **One skill per job** holds the instructions for that job.
-- **Source add-ons** hold what is particular to a kind of source: printed
-  Devanagari, manuscripts, the Clay Sanskrit Library. Some are specific to
-  Sanskrit and some are not.
-- **Scripts** do only the mechanical parts, such as extracting page images,
-  finding the differences between two texts, and applying decisions. Claude
-  runs them for you.
+Open Claude Code in this folder and say what you have and what you want, for
+example:
+
+> Reconcile ~/texts/hjm.txt with the OCR in ~/texts/hjm_ocr.txt. The pages are in
+> ~/texts/hjm.pdf, which starts at printed page 41.
+
+Claude sets up a folder for the text under `work/`, asks about anything it needs
+to know, and proposes changes to your files before it makes any. The result is
+`corrected.txt`, to compare with your base in a diff viewer such as Meld, and
+`report.tsv`, which gives the source of every reading.
+
+Reconciling uses one agent per page, so try two pages first to see what a page
+costs you.
+
+## Skills
+
+Everything is a skill, a folder in `.claude/skills/` with instructions and the
+helper scripts they use. The scripts have no fixed interface; Claude runs them, or
+adapts them to the text at hand.
+
+| skill | for | state |
+|---|---|---|
+| `transcribe`, `proofread` | jobs 1 and 2 | planned |
+| `reconcile` | job 3 | ready to try |
+| `prepare` | job folder, page images, lining texts up | started |
+| `check-sanskrit` | characters, n-grams, meter | planned |
+| `devanagari-print`, `manuscript`, `clay-epub` | reading one kind of source | planned |
