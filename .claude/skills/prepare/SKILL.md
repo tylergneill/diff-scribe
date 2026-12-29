@@ -17,6 +17,7 @@ files into it and never change the originals.
 | `suggester.txt` | the second text, if there is one |
 | `notes.md` | what the scribes need to know about these texts |
 | `pages/0012/` | one folder per page, for its image and the scribes' work |
+| `tasks/` | only for some jobs: the scribes' task files |
 
 ## Page images
 

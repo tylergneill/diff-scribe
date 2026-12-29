@@ -6,7 +6,9 @@ It continues [sane-diff](https://github.com/tylergneill/sane-diff) and
 claude-sanskrit-scribe in one tool. **v0 is in progress.** `reconcile` gives the
 same output as sane-diff, which has been used on whole volumes. `transcribe` and
 `proofread` are **experimental**: they have been tried on only a few pages of clean,
-modern Devanagari print. Two of the skills listed below are still planned.
+modern Devanagari print. The exception is the Clay Sanskrit Library, where `transcribe`
+uses the instructions with which claude-sanskrit-scribe did a full volume. One of the
+skills listed below is still planned.
 
 ## Three jobs
 
@@ -19,8 +21,7 @@ Claude to read.
 | 2 | ✓ | ✓ | | `proofread`: selective proofreading | where something in the base looks wrong |
 | 3 | ✓ | ✓ | ✓ | `reconcile`: diff reconciliation | where the two texts disagree (fewest tokens) |
 
-- The **image** is the source: a scanned edition, a manuscript, or pages
-  captured from an online reader.
+- The **image** is the source: a scanned edition or a manuscript.
 - The **base** is the text being improved.
 - The **suggester** is a second, independent text of the same pages, such as
   an OCR.
@@ -80,4 +81,5 @@ adapts them to the text at hand.
 | `prepare` | job folder, page images, lining texts up | started |
 | `check-sanskrit` | characters, n-grams, meter | planned |
 | `devanagari-print`, `roman-print`, `manuscript` | reading one kind of source, in jobs 1 and 2 | experimental |
-| `clay-epub` | Clay Sanskrit Library e-books | planned |
+| `clay-print` | transcribing the Clay Sanskrit Library in its own notation | ready to use |
+| `clay-to-iast` | turning Clay notation into plain IAST | ready to try |

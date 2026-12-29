@@ -4,9 +4,9 @@
   clean_up.py JOB
 
 Deletes the copies of the inputs (image.pdf, base.txt, suggester.txt), workflow.js and
-JOB/pages, which holds the page images and the scribes' work. Everything else stays:
-the result (corrected.txt or transcription.txt), report.tsv, notes.md, and any
-file this script does not know.
+JOB/pages and JOB/tasks, which hold the page images and the scribes' work. Everything
+else stays: the result (corrected.txt or transcription.txt), report.tsv, notes.md,
+and any file this script does not know.
 """
 
 import argparse
@@ -25,6 +25,7 @@ if not (job / "report.tsv").exists() or not any((job / r).exists() for r in RESU
     sys.exit(f"{job} has no result and report yet, so nothing was deleted")
 for name in DELETED:
     (job / name).unlink(missing_ok=True)
-if (job / "pages").exists():
-    shutil.rmtree(job / "pages")
+for name in ("pages", "tasks"):
+    if (job / name).exists():
+        shutil.rmtree(job / name)
 print("kept:", ", ".join(sorted(p.name for p in job.iterdir())))

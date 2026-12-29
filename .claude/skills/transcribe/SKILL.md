@@ -21,6 +21,7 @@ with text and one from the middle, and choose the skill that tells scribes how t
 |---|---|
 | Devanagari type | `devanagari-print` |
 | Sanskrit in roman type with diacritics | `roman-print` |
+| roman type with `\|` inside compounds: the Clay Sanskrit Library | `clay-print`, which has its own way of doing step 2 |
 | handwriting, in any script | `manuscript` |
 
 Tell the user in a sentence what you take it to be, script included, and go on unless

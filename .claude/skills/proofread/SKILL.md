@@ -27,7 +27,7 @@ To proofread the result of another job, make a new job folder with that job's
 
 This writes each page's `text.txt` and lists the pages to do. Send out the scribes as
 `prepare` says, with this folder's `scribe.md`, the `notes.md`, and the skill for the
-kind of source (`devanagari-print`, `roman-print` or `manuscript`). A page is done when
+kind of source (`devanagari-print`, `roman-print`, `clay-print` or `manuscript`). A page is done when
 it has a `checks.json`.
 
 ## 3. Write the result

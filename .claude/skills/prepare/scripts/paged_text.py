@@ -35,11 +35,12 @@ def read_pages(path):
 
 
 def parse_page_list(spec):
-    """'12-21,30' -> {12, ..., 21, 30}"""
+    """'12-21,30' -> {12, ..., 21, 30}; '4-44/2' -> {4, 6, ..., 44}"""
     wanted = set()
     for part in spec.split(","):
-        first, _, last = part.partition("-")
-        wanted.update(range(int(first), int(last or first) + 1))
+        span, _, step = part.partition("/")
+        first, _, last = span.partition("-")
+        wanted.update(range(int(first), int(last or first) + 1, int(step or 1)))
     return wanted
 
 

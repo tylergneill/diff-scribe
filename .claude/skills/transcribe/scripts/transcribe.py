@@ -42,7 +42,12 @@ def read_transcription(path, page):
     """
     raw = path.read_text(encoding="utf-8")
     text = unicodedata.normalize("NFC", raw).strip("\n").split("\n")
-    lines, rows, problems, doubts = [], [], [], 0
+    lines, rows, problems, doubts, doubtful = [], [], [], 0, []
+    head = re.fullmatch(r"=== (\d+) ===", text[0].strip())  # Clay scribes write one
+    if head:
+        text = text[1:]
+        if int(head[1]) != page:
+            problems.append(f"p. {page}: the scribe's file says page {head[1]}")
     for line in map(str.rstrip, text):
         note = re.match(r"%%\s*([^:]+):\s*(.*)", line)
         if line.startswith("%%"):
@@ -55,6 +60,8 @@ def read_transcription(path, page):
         bare = line.replace("\\{", "").replace("\\}", "")
         marks = re.findall(r"\{([^{}]*)\}", bare)
         doubts += marks.count("?")
+        if "?" in marks:
+            doubtful.append((len(lines) + 1, line))
         problems += [f"{at}: unknown mark {{{m}}}" for m in marks if not MARK.fullmatch(m)]
         if re.search(r"[{}]", re.sub(r"\{[^{}]*\}", "", bare)):
             problems.append(f"{at}: unbalanced braces")
@@ -63,6 +70,14 @@ def read_transcription(path, page):
         if re.search(r"[ऀ-ॿ]:", bare):
             problems.append(f"{at}: a colon after a Devanagari letter, probably a visarga")
         lines.append(line.replace("{?}", ""))
+    # Clay scribes put their notes at the foot of the page: find the line meant.
+    for row in rows:
+        word = re.split(r"\s+—\s", row["note"])[0].strip().replace("{?}", "")
+        if row["kind"].strip().lower() == "uncertain":
+            for number, line in doubtful:
+                if word and word + "{?}" in line:
+                    row["line"], row["text"] = number, line.replace("{?}", "").strip()
+                    break
     explained = sum(r["kind"].strip().lower() == "uncertain" for r in rows)
     if doubts != explained:
         problems.append(f"p. {page}: {doubts} {{?}} marks but {explained} 'uncertain' notes")
