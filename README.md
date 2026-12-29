@@ -60,8 +60,9 @@ When you are happy with a result, Claude can clean up its folder. The result, th
 and your notes stay; the page images and the copies of your files go. All of `text_data/`
 is ignored by git.
 
-Every job uses one agent per page, so it does two pages first, and you see what a page
-costs before the rest go out.
+Every job uses one agent per page. `transcribe` and `proofread` do two pages first, so
+that you see what a page costs before the rest go out. `reconcile` works as sane-diff did,
+with the same prompt, and does all pages at once; name a few pages to try it out.
 
 ## Skills
 

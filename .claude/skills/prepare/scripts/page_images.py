@@ -34,8 +34,8 @@ def extract(pdf, page, folder):
     span = "-f", page, "-l", page
     run("pdfimages", "-j", *span, pdf, folder / "part")
     parts = sorted(folder.glob("part-*"))
-    # one stored JPEG and no text layer drawn as type: the page is a plain scan
-    scan = len(parts) == 1 and parts[0].suffix == ".jpg" and not run("pdffonts", *span, pdf).splitlines()[2:]
+    # one stored JPEG: the page is a scan
+    scan = len(parts) == 1 and parts[0].suffix == ".jpg"
     if scan:
         parts[0].rename(folder / "page.jpg")
     else:

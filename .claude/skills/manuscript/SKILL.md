@@ -1,6 +1,6 @@
 ---
 name: manuscript
-description: How to read Sanskrit manuscripts, with sheets for particular scripts. For the scribes of transcribe, proofread and reconcile.
+description: How to read Sanskrit manuscripts, with sheets for particular scripts. For the scribes of transcribe and proofread.
 ---
 
 # Manuscripts

@@ -1,4 +1,4 @@
-// Runs one scribe per page, in parallel, for transcribe, proofread and reconcile. Start it with
+// Runs one scribe per page, in parallel, for transcribe and proofread. Start it with
 // args = {scribe: <path of the job's scribe.md>, read: [<notes.md, a source skill, ...>], pages: [<page folders>]}
 export const meta = {
   name: 'scribes',

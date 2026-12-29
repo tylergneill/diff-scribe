@@ -3,7 +3,7 @@
 
   clean_up.py JOB
 
-Deletes the copies of the inputs (image.pdf, base.txt, suggester.txt) and
+Deletes the copies of the inputs (image.pdf, base.txt, suggester.txt), workflow.js and
 JOB/pages, which holds the page images and the scribes' work. Everything else stays:
 the result (corrected.txt or transcription.txt), report.tsv, notes.md, and any
 file this script does not know.
@@ -14,7 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
-COPIES = ("image.pdf", "base.txt", "suggester.txt")
+DELETED = ("image.pdf", "base.txt", "suggester.txt", "workflow.js")
 RESULTS = ("corrected.txt", "transcription.txt")
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -23,7 +23,7 @@ job = ap.parse_args().job
 
 if not (job / "report.tsv").exists() or not any((job / r).exists() for r in RESULTS):
     sys.exit(f"{job} has no result and report yet, so nothing was deleted")
-for name in COPIES:
+for name in DELETED:
     (job / name).unlink(missing_ok=True)
 if (job / "pages").exists():
     shutil.rmtree(job / "pages")

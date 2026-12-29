@@ -1,6 +1,6 @@
 ---
 name: devanagari-print
-description: How to read printed Devanagari, from old metal type to modern typesetting. For the scribes of transcribe, proofread and reconcile.
+description: How to read printed Devanagari, from old metal type to modern typesetting. For the scribes of transcribe and proofread.
 ---
 
 # Printed Devanagari

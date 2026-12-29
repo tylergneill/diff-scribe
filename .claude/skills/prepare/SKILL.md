@@ -42,6 +42,8 @@ order, and the same script. For work on Devanagari pages, that means Devanagari.
 
 ## Sending out the scribes
 
+This is for `transcribe` and `proofread`; `reconcile` has its own way.
+
 Every job gives each page to its own sub-agent, all in parallel, with nothing about any
 other page. For a new text, start with two pages that have plenty on them. Tell the user
 when they are done, and wait for their word before you run the rest.

@@ -15,14 +15,14 @@ Follow the `prepare` skill. You need `text_data/NAME/` with `base.txt`,
 `suggester.txt`, `image.pdf` and `notes.md`, both texts in the script of the page
 and with the same page markers.
 
-`notes.md` goes to every scribe. Write it with the user, in a few lines:
+`notes.md` goes to every scribe. If the user has one, copy it unchanged. Otherwise write
+it with the user, in a few lines:
 
 - what each text is, and how it was made
 - what its markup means, and which errors it is prone to
-- which text to keep when the page is unclear. The scribes keep the base unless
-  the notes say otherwise. That is right for a base that a person prepared, and
-  wrong for one that is raw OCR: then write that neither has the benefit of the
-  doubt.
+
+The scribes keep the base unless the page shows otherwise. That is on purpose: do not
+weaken it in the notes, whatever the base is, unless the user says so.
 
 ## 2. Find the disagreements
 
@@ -38,9 +38,18 @@ Read what it prints before you go on.
 
 ## 3. Send out the scribes
 
-As `prepare` says, with this folder's `scribe.md`, the `notes.md`, and the skill for the
-kind of source (`devanagari-print`, `roman-print` or `manuscript`). Do not decide any
-item yourself. A page is done when it has a `verdicts.json`; `diff` lists what is left.
+`diff` has written a workflow script with the scribes' prompt and the notes built in, and
+printed one JSON list of page folders per line. If the notes change, run it again. In a
+single message, start one Workflow for each line, all at once, each with the printed
+script's absolute path as `scriptPath` and that line as `args`. If the user names pages,
+pass `--pages 3-5` to `diff` every time; if they name a number of agents, `--workers`.
+
+Each scribe gets one page and nothing else. Do not paraphrase the prompt, add advice of
+your own, or pass on anything learned from another page. Decide no item yourself.
+
+A page is done when it has a `verdicts.json`. When the workflows return, run `diff` again
+and start what is left. Try a failed page once more, then leave it and tell the user.
+Never do the page yourself or write a placeholder.
 
 ## 4. Write the result
 
@@ -49,7 +58,9 @@ item yourself. A page is done when it has a `verdicts.json`; `diff` lists what i
 - `corrected.txt`: the base with every decision applied, to compare with the base
   in Meld.
 - `report.tsv`: every disagreement with both readings, the reading chosen, its
-  source (base, suggester or scribe) and the scribe's note.
+  source (base, suggester or scribe) and the scribe's note. The scribes also give a
+  confidence, because their prompt relies on it. It stays in `verdicts.json`; do not
+  report it.
 
 To change a decision, edit that page's `verdicts.json` and run `report` again.
 

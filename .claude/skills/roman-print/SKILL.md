@@ -1,6 +1,6 @@
 ---
 name: roman-print
-description: How to read Sanskrit printed in roman type with diacritics. For the scribes of transcribe, proofread and reconcile.
+description: How to read Sanskrit printed in roman type with diacritics. For the scribes of transcribe and proofread.
 ---
 
 # Sanskrit in roman type
