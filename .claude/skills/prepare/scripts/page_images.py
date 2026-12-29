@@ -20,6 +20,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from paged_text import page_folder, parse_page_list
+
 DPI = 300
 
 
@@ -65,12 +67,9 @@ def main():
     inside = range(max(1, 1 - args.offset), last - args.offset + 1)
     wanted = list(inside)
     if args.pages:
-        wanted = []
-        for part in args.pages.split(","):
-            first, _, end = part.partition("-")
-            wanted += range(int(first), int(end or first) + 1)
+        wanted = sorted(parse_page_list(args.pages))
     outside = [n for n in wanted if n not in inside]
-    copied = [extract(pdf, n + args.offset, args.job / "pages" / f"{n:04d}") for n in wanted if n in inside]
+    copied = [extract(pdf, n + args.offset, page_folder(args.job, n)) for n in wanted if n in inside]
     print(f"{len(copied)} page images: {sum(copied)} copied from the scan, {len(copied) - sum(copied)} rendered")
     if outside:
         print("not in the PDF with this offset:", outside)

@@ -38,18 +38,9 @@ Read what it prints before you go on.
 
 ## 3. Send out the scribes
 
-For a new text, start with two pages that have many items. Tell the user when they
-are done, and wait for their word before you run the rest.
-
-Give each page to its own sub-agent, all in parallel, with nothing about any other
-page. Use the Workflow tool with `workflow.js` in this folder; its first lines say
-what to pass. One workflow runs only about nine agents at a time, so for many pages
-start several at once, up to 25 agents in all unless the user names another number.
-Without the Workflow tool, start sub-agents with the same one-line prompt.
-
-Do not decide any item yourself. A page is done when it has a `verdicts.json`, so
-after an interruption run `diff` again: it lists what is left. Try a failed page
-once more, then leave it and tell the user.
+As `prepare` says, with this folder's `scribe.md`, the `notes.md`, and the skill for the
+kind of source (`devanagari-print`, `roman-print` or `manuscript`). Do not decide any
+item yourself. A page is done when it has a `verdicts.json`; `diff` lists what is left.
 
 ## 4. Write the result
 

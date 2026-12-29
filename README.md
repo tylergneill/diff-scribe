@@ -3,8 +3,8 @@
 A Sanskrit-focused framework for using Claude to improve digital texts.
 
 It continues [sane-diff](https://github.com/tylergneill/sane-diff) and
-claude-sanskrit-scribe in one tool. **v0 is in progress.** `prepare` and
-`reconcile` are there; the other skills listed below are planned.
+claude-sanskrit-scribe in one tool. **v0 is in progress.** The three jobs
+are there to try; two of the skills listed below are still planned.
 
 ## Three jobs
 
@@ -24,8 +24,9 @@ Claude to read.
   an OCR.
 
 In `proofread`, Claude reads the base, not the page. Only where it suspects that
-something is off does it zoom into the image, read that spot, and perhaps suggest
-a change.
+something is off does it zoom into the image and read that spot. Where the page has
+something else, it corrects the text. Where the print itself looks wrong, it leaves the
+text alone and puts its suggestion in the report.
 
 The jobs can follow one another. A transcription can be the base or the suggester
 of a reconciliation. Reconciling cannot find an error that both texts share;
@@ -48,11 +49,15 @@ with what you have and what you want, for example:
 
 Claude sets up a folder for the text under `work/`, asks about anything it needs
 to know, and proposes changes to your files before it makes any. The result is
-`corrected.txt`, to compare with your base in a diff viewer such as Meld, and
-`report.tsv`, which gives the source of every reading.
+`corrected.txt`, to compare with your base in a diff viewer such as Meld
+(`transcription.txt` if there was no base), and `report.tsv`, which lists every
+reading that was decided, checked or left in doubt.
 
-Reconciling uses one agent per page, so try two pages first to see what a page
-costs you.
+You need not say what kind of source it is. Claude looks at the pages, tells you what
+it takes them to be, and gives the agents the rules for reading that kind.
+
+Every job uses one agent per page, so it does two pages first, and you see what a page
+costs before the rest go out.
 
 ## Skills
 
@@ -63,8 +68,8 @@ adapts them to the text at hand.
 | skill | for | state |
 |---|---|---|
 | `welcome` | what `make run` opens with | ready to try |
-| `transcribe`, `proofread` | jobs 1 and 2 | planned |
-| `reconcile` | job 3 | ready to try |
+| `transcribe`, `proofread`, `reconcile` | jobs 1, 2 and 3 | ready to try |
 | `prepare` | job folder, page images, lining texts up | started |
 | `check-sanskrit` | characters, n-grams, meter | planned |
-| `devanagari-print`, `manuscript`, `clay-epub` | reading one kind of source | planned |
+| `devanagari-print`, `roman-print`, `manuscript` | reading one kind of source | ready to try |
+| `clay-epub` | Clay Sanskrit Library e-books | planned |

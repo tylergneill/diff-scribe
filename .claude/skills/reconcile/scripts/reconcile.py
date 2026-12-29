@@ -23,45 +23,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-MARKERS = [re.compile(p) for p in (r"\s*===\s*(\d+)\s*===\s*$", r"\s*<p\.(\d+)>\s*$", r"\s*<(\d+)>\s*$")]
+sys.path.insert(0, str(Path(__file__).parents[2] / "prepare/scripts"))
+from paged_text import page_folder, page_folders, parse_page_list, read_pages, write_report
+
 SOURCES = ("base", "suggester", "scribe")
 COLUMNS = ("page", "line", "id", "base", "suggester", "reading", "source", "note")
 FAR_APART = 0.5  # line pairs less alike than this are probably misaligned
-
-
-# ---------------------------------------------------------------- reading texts
-
-def read_pages(path):
-    """[(page number, marker line, [lines])], in file order.
-
-    Anything before the first marker comes back as page None. Joining all the
-    marker lines and lines with newlines gives the file back exactly.
-    """
-    lines = path.read_bytes().decode("utf-8").split("\n")
-    marker = next((m for m in MARKERS if any(m.match(l) for l in lines)), None)
-    if marker is None:
-        sys.exit(f"{path}: no page markers (=== 12 ===, <p.12> or <12>)")
-    pages = [(None, None, [])]
-    for line in lines:
-        m = marker.match(line)
-        if m:
-            pages.append((int(m[1]), line, []))
-        else:
-            pages[-1][2].append(line)
-    numbers = Counter(n for n, _, _ in pages)
-    twice = [n for n, count in numbers.items() if count > 1]
-    if twice:
-        sys.exit(f"{path}: page numbers used more than once: {twice}")
-    return pages
-
-
-def parse_page_list(spec):
-    """'12-21,30' -> {12, ..., 21, 30}"""
-    wanted = set()
-    for part in spec.split(","):
-        first, _, last = part.partition("-")
-        wanted.update(range(int(first), int(last or first) + 1))
-    return wanted
 
 
 # --------------------------------------------------------------------- diffing
@@ -163,7 +130,7 @@ def diff(job, only):
             uneven.append((n, *counts))
 
     # Decisions describe the diffs they were made from, so never change those under them.
-    folder = lambda n: job / "pages" / f"{n:04d}"
+    folder = lambda n: page_folder(job, n)
     text = {n: json.dumps({"page": n, "items": items}, ensure_ascii=False, indent=1) + "\n"
             for n, items in new.items()}
     stale = [n for n in shared if (folder(n) / "verdicts.json").exists()
@@ -271,9 +238,9 @@ def apply_items(line, items):
 
 def report(job):
     problems, rows, by_page = [], [], {}
-    for page_dir in sorted((job / "pages").glob("[0-9]*"), key=lambda d: int(d.name)):
-        if (page_dir / "diffs.json").exists():
-            by_page[int(page_dir.name)] = load_decisions(page_dir, problems)
+    for n, folder in page_folders(job).items():
+        if (folder / "diffs.json").exists():
+            by_page[n] = load_decisions(folder, problems)
 
     out = []
     for n, marker, lines in read_pages(job / "base.txt"):
@@ -290,9 +257,7 @@ def report(job):
             out += [i["reading"] for i in here if i["at"] is None and i["reading"]]
     (job / "corrected.txt").write_bytes("\n".join(out).encode("utf-8"))
 
-    with open(job / "report.tsv", "w", encoding="utf-8") as f:
-        for row in [dict(zip(COLUMNS, COLUMNS))] + rows:
-            f.write("\t".join(str(row[c]) for c in COLUMNS) + "\n")
+    write_report(job / "report.tsv", COLUMNS, rows)
 
     counts = Counter(r["source"] or "undecided" for r in rows)
     print(f"{len(rows)} disagreements: " + ", ".join(f"{s} {counts[s]}" for s in (*SOURCES, "undecided") if counts[s]))
