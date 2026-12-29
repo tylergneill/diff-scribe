@@ -27,6 +27,9 @@ printed page numbers and the PDF starts elsewhere, pass
 `--offset` = PDF page - printed page. Check the offset by eye on the first and the
 last page before anything else runs.
 
+If the user has a folder of pictures instead of a PDF, copy each one, as a JPEG, to
+`pages/0012/page.jpg` under its page number.
+
 Delete the images with `--clean` when the user is finished with the text.
 
 ## Changing a text

@@ -36,8 +36,12 @@ proofreading afterwards can.
 You need [Claude Code](https://claude.com/claude-code), Python 3.9 or later, and
 poppler for the page images (`brew install poppler`).
 
-Open Claude Code in this folder and say what you have and what you want, for
-example:
+In this folder, run:
+
+    make run
+
+Claude Code opens with a short welcome that says what to supply for each job. Answer
+with what you have and what you want, for example:
 
 > Reconcile ~/texts/hjm.txt with the OCR in ~/texts/hjm_ocr.txt. The pages are in
 > ~/texts/hjm.pdf, which starts at printed page 41.
@@ -58,6 +62,7 @@ adapts them to the text at hand.
 
 | skill | for | state |
 |---|---|---|
+| `welcome` | what `make run` opens with | ready to try |
 | `transcribe`, `proofread` | jobs 1 and 2 | planned |
 | `reconcile` | job 3 | ready to try |
 | `prepare` | job folder, page images, lining texts up | started |
