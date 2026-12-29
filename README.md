@@ -3,8 +3,10 @@
 A Sanskrit-focused framework for using Claude to improve digital texts.
 
 It continues [sane-diff](https://github.com/tylergneill/sane-diff) and
-claude-sanskrit-scribe in one tool. **v0 is in progress.** The three jobs
-are there to try; two of the skills listed below are still planned.
+claude-sanskrit-scribe in one tool. **v0 is in progress.** `reconcile` gives the
+same output as sane-diff, which has been used on whole volumes. `transcribe` and
+`proofread` are **experimental**: they have been tried on only a few pages of clean,
+modern Devanagari print. Two of the skills listed below are still planned.
 
 ## Three jobs
 
@@ -73,8 +75,9 @@ adapts them to the text at hand.
 | skill | for | state |
 |---|---|---|
 | `welcome` | what `make run` opens with | ready to try |
-| `transcribe`, `proofread`, `reconcile` | jobs 1, 2 and 3 | ready to try |
+| `reconcile` | job 3 | ready to use |
+| `transcribe`, `proofread` | jobs 1 and 2 | experimental |
 | `prepare` | job folder, page images, lining texts up | started |
 | `check-sanskrit` | characters, n-grams, meter | planned |
-| `devanagari-print`, `roman-print`, `manuscript` | reading one kind of source | ready to try |
+| `devanagari-print`, `roman-print`, `manuscript` | reading one kind of source, in jobs 1 and 2 | experimental |
 | `clay-epub` | Clay Sanskrit Library e-books | planned |
