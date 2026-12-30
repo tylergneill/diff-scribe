@@ -78,7 +78,7 @@ adapts them to the text at hand.
 | `welcome` | what `make run` opens with | ready to try |
 | `reconcile` | job 3 | ready to use |
 | `transcribe`, `proofread` | jobs 1 and 2 | experimental |
-| `prepare` | job folder, page images, lining texts up | started |
+| `prepare` | what every job starts and ends with: job folder, page images, clean-up | ready to use |
 | `check-sanskrit` | characters, n-grams, meter | planned |
 | `devanagari-print`, `roman-print`, `manuscript` | reading one kind of source, in jobs 1 and 2 | experimental |
 | `clay-print` | transcribing the Clay Sanskrit Library in its own notation | ready to use |
