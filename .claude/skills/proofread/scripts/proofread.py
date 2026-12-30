@@ -11,7 +11,7 @@ pages writes JOB/pages/0012/text.txt, the page's lines with their numbers, and
 prints the pages still to do. Scribes then write checks.json beside it (see
 ../scribe.md).
 
-report writes JOB/corrected.txt, which is the base with the corrections made and
+report writes JOB/proofread.txt, which is the base with the corrections made and
 nothing else touched, and JOB/report.tsv, one row for every spot that was checked.
 """
 
@@ -96,12 +96,12 @@ def report(job):
                     c["result"] = "not applied"
             rows += checks
         out += lines
-    (job / "corrected.txt").write_bytes("\n".join(out).encode("utf-8"))
+    (job / "proofread.txt").write_bytes("\n".join(out).encode("utf-8"))
     write_report(job / "report.tsv", COLUMNS, rows)
 
     counts = Counter(r["result"] for r in rows)
     print(f"{len(rows)} spots checked: " + ", ".join(f"{r} {c}" for r, c in counts.most_common()))
-    print(f"wrote {job / 'corrected.txt'} and {job / 'report.tsv'}")
+    print(f"wrote {job / 'proofread.txt'} and {job / 'report.tsv'}")
     for p in problems:
         print("PROBLEM", p)
 

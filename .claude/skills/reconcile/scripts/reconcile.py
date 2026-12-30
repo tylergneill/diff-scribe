@@ -13,7 +13,7 @@ JOB/workflow.js, with scribe.md and the job's notes.md built in word for word, a
 prints the pages in groups, one JSON list per line, one workflow for each.
 Scribes write verdicts.json beside each diffs.json.
 
-report writes JOB/corrected.txt, which is the base with every verdict applied, and
+report writes JOB/reconciled.txt, which is the base with every verdict applied, and
 JOB/report.tsv, one row per disagreement.
 
 The prompt (../scribe.md), the diffing (word_diffs, page_diffs) and the applying
@@ -318,13 +318,13 @@ def report(job):
         for number, line in enumerate(lines, 1):
             here = [i for i in items if i["line"] == number]
             out.append(rebuild_line(line, here) if here else line)
-    (job / "corrected.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+    (job / "reconciled.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
     write_report(job / "report.tsv", COLUMNS, rows)
 
     counts = Counter(r["source"] or "undecided" for r in rows)
     print(f"{len(rows)} disagreements: "
           + ", ".join(f"{s} {counts[s]}" for s in (*SOURCES.values(), "undecided") if counts[s]))
-    print(f"wrote {job / 'corrected.txt'} and {job / 'report.tsv'}")
+    print(f"wrote {job / 'reconciled.txt'} and {job / 'report.tsv'}")
     for p in problems:
         print("PROBLEM", p)
 

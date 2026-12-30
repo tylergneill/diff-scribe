@@ -55,7 +55,7 @@ Never do the page yourself or write a placeholder.
 
     python3 .claude/skills/reconcile/scripts/reconcile.py report text_data/NAME
 
-- `corrected.txt`: the base with every decision applied, to compare with the base
+- `reconciled.txt`: the base with every decision applied, to compare with the base
   in Meld.
 - `report.tsv`: every disagreement with both readings, the reading chosen, its
   source (base, suggester or scribe) and the scribe's note. The scribes also give a

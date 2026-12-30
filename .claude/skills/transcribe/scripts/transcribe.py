@@ -7,7 +7,7 @@
 JOB is a folder such as text_data/hjm/ with page images in JOB/pages/0012/page.jpg.
 Scribes write transcription.txt beside each image (see ../scribe.md).
 
-report writes JOB/transcription.txt, all pages in order under markers of the form
+report writes JOB/transcribed.txt, all pages in order under markers of the form
 === 12 ===, and JOB/report.tsv, the scribes' doubts and notes with the page and line
 they belong to. It also points out marks and characters that break the rules.
 """
@@ -119,12 +119,12 @@ def report(job):
     if missing:
         problems.append(f"no transcription for pages {missing}")
     text = "\n".join(f"=== {n} ===\n" + "".join(l + "\n" for l in lines) for n, lines in pages.items())
-    (job / "transcription.txt").write_text(text, encoding="utf-8")
+    (job / "transcribed.txt").write_text(text, encoding="utf-8")
     write_report(job / "report.tsv", COLUMNS, rows)
 
     kinds = Counter(r["kind"] for r in rows)
     print(f"{len(pages)} pages. Notes: " + (", ".join(f"{k} {c}" for k, c in kinds.most_common()) or "none"))
-    print(f"wrote {job / 'transcription.txt'} and {job / 'report.tsv'}")
+    print(f"wrote {job / 'transcribed.txt'} and {job / 'report.tsv'}")
     for p in problems:
         print("PROBLEM", p)
 

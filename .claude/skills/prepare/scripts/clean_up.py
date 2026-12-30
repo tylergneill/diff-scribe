@@ -5,8 +5,8 @@
 
 Deletes the copies of the inputs (image.pdf, base.txt, suggester.txt), workflow.js and
 JOB/pages and JOB/tasks, which hold the page images and the scribes' work. Everything
-else stays: the result (corrected.txt or transcription.txt), report.tsv, notes.md,
-and any file this script does not know.
+else stays: the result (reconciled.txt, proofread.txt or transcribed.txt), report.tsv,
+notes.md, and any file this script does not know.
 """
 
 import argparse
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 DELETED = ("image.pdf", "base.txt", "suggester.txt", "workflow.js")
-RESULTS = ("corrected.txt", "transcription.txt")
+RESULTS = ("reconciled.txt", "proofread.txt", "transcribed.txt")
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("job", type=Path)

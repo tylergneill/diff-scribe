@@ -19,7 +19,7 @@ In `notes.md`, say in a few lines what the text is and how it was made, what its
 means, and which errors it is prone to.
 
 To proofread the result of another job, make a new job folder with that job's
-`corrected.txt` or `transcription.txt` as `base.txt`.
+`reconciled.txt` or `transcribed.txt` as `base.txt`.
 
 ## 2. Send out the scribes
 
@@ -34,7 +34,7 @@ it has a `checks.json`.
 
     python3 .claude/skills/proofread/scripts/proofread.py report text_data/NAME
 
-- `corrected.txt`: the base with the corrections made, to compare with the base in Meld.
+- `proofread.txt`: the base with the corrections made, to compare with the base in Meld.
 - `report.tsv`: every spot that a scribe checked, with its result. `corrected`: the text
   did not match the page, and now does. `misprint`: the print itself looks wrong; the text
   still has what is printed, and `reading` has the suggestion. `kept`: fine after all.

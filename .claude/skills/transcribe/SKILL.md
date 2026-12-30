@@ -52,7 +52,7 @@ For a text that matters, offer a second round: another scribe for each page, wit
 
     python3 .claude/skills/transcribe/scripts/transcribe.py report text_data/NAME
 
-- `transcription.txt`: all pages, under markers such as `=== 12 ===`. It can be the base
+- `transcribed.txt`: all pages, under markers such as `=== 12 ===`. It can be the base
   or the suggester of another job.
 - `report.tsv`: every doubtful reading, and what was left out, with page and line.
 

@@ -52,9 +52,9 @@ with what you have and what you want, for example:
 
 Claude sets up a folder for the text under `text_data/`, asks about anything it needs
 to know, and proposes changes to your files before it makes any. The result is
-`corrected.txt`, to compare with your base in a diff viewer such as Meld
-(`transcription.txt` if there was no base), and `report.tsv`, which lists every
-reading that was decided, checked or left in doubt.
+`transcribed.txt`, `proofread.txt` or `reconciled.txt`, after the job, and `report.tsv`,
+which lists every reading that was decided, checked or left in doubt. If there was a base,
+compare it with the result in a diff viewer such as Meld.
 
 You need not say what kind of source it is. Claude looks at the pages, tells you what
 it takes them to be, and gives the agents the rules for reading that kind.

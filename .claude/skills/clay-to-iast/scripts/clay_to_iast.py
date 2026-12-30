@@ -4,7 +4,7 @@
   clay_to_iast.py FILE
 
 FILE is a text written by the rules of ../../clay-print/conventions.md, such as
-text_data/NAME/transcription.txt. Writes iast.txt beside it, with the same pages, lines,
+text_data/NAME/transcribed.txt. Writes iast.txt beside it, with the same pages, lines,
 margin numbers, italics and punctuation; only the notation inside the words changes:
 
   pār’|ântarita      -> pārāntarita       vowel sandhi, marked in Clay

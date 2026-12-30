@@ -5,7 +5,7 @@ description: Turn a transcription in the notation of the Clay Sanskrit Library i
 
 # Clay to IAST
 
-    python3 .claude/skills/clay-to-iast/scripts/clay_to_iast.py text_data/NAME/transcription.txt
+    python3 .claude/skills/clay-to-iast/scripts/clay_to_iast.py text_data/NAME/transcribed.txt
 
 It reads a text written by the rules in `clay-print/conventions.md`, never changes it, and
 writes `iast.txt` beside it. Only the notation inside the words changes: sandhi that Clay
