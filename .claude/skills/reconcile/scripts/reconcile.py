@@ -144,7 +144,8 @@ def report_alignment(base, sugg, items, whole):
     if uneven:
         print("pages with a different number of lines (page: base, suggester):", ", ".join(uneven))
     for n, k in sorted({(i["page"], i["line"]) for i in items}):
-        b, s = base[n][k - 1], sugg[n][k - 1] if k <= len(sugg[n]) else ""
+        # either text may be the shorter one
+        b, s = (lines[k - 1] if k <= len(lines) else "" for lines in (base[n], sugg[n]))
         if difflib.SequenceMatcher(None, "".join(b.split()), "".join(s.split()), autojunk=False).ratio() < FAR_APART:
             print(f"lines far apart, p. {n} line {k}: {b}  |  {s}")
 
