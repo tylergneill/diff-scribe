@@ -1,0 +1,5 @@
+text_data/
+private-skills/
+__pycache__/
+.DS_Store
+.idea/
