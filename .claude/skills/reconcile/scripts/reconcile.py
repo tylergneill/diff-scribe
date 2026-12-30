@@ -17,9 +17,10 @@ report writes JOB/reconciled.txt, which is the base with every verdict applied, 
 JOB/report.tsv, one row per disagreement.
 
 The prompt (../scribe.md), the diffing (word_diffs, page_diffs) and the applying
-(rebuild_line) are sane-diff's own, unchanged. The prompt calls the base `etext`, the
-suggester `ocr` and the scribe's own reading `other`, so the files that the scribes
-read and write do too. The report uses this tool's names.
+(rebuild_line) are sane-diff's own, except that a line that only the suggester has is added
+as a line of its own (added_lines). The prompt calls the base `etext`, the suggester `ocr`
+and the scribe's own reading `other`, so the files that the scribes read and write do too.
+The report uses this tool's names.
 """
 
 import argparse
@@ -103,7 +104,12 @@ def word_diffs(base_line, sugg_line):
 
 
 def page_diffs(page_no, blines, slines):
-    """All diff items for one page, line-aligned then word-aligned."""
+    """All diff items for one page, line-aligned then word-aligned.
+
+    Where the suggester has a line that the base lacks, the line's items also have an
+    `extra`: how many base lines come before it, and its number in the suggester. That is
+    for report only, and is not written to diffs.json.
+    """
     items = []
     matcher = difflib.SequenceMatcher(a=blines, b=slines, autojunk=False)
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
@@ -116,6 +122,7 @@ def page_diffs(page_no, blines, slines):
             lineno = (i1 + k if i1 + k < i2 else i2 - 1 if i2 > i1 else i1) + 1
             if bline.strip() == sline.strip():
                 continue
+            extra = {} if i1 + k < i2 else {"extra": (i2, j1 + k)}
             for widx, wspan, bword, sword in word_diffs(bline, sline):
                 items.append(
                     {
@@ -127,6 +134,7 @@ def page_diffs(page_no, blines, slines):
                         "etext": bword,  # the base
                         "ocr": sword,    # the suggester
                         "context": bline if bline else sline,
+                        **extra,
                     }
                 )
     return items
@@ -175,7 +183,8 @@ def diff(job, only, workers):
     base = {n: l for n, _, l in load_text(job / "base.txt") if n is not None}
     sugg = {n: l for n, _, l in load_text(job / "suggester.txt") if n is not None}
     shared = sorted(n for n in base if n in sugg and (only is None or n in only))
-    new = {n: page_diffs(n, base[n], sugg[n]) for n in shared}
+    new = {n: [{k: v for k, v in i.items() if k != "extra"} for i in page_diffs(n, base[n], sugg[n])]
+           for n in shared}
     text = {n: json.dumps({"page": n, "items": items}, ensure_ascii=False, indent=2) + "\n"
             for n, items in new.items()}
 
@@ -267,6 +276,24 @@ def rebuild_line(line, items):
     return indent + rebuilt if rebuilt else line
 
 
+def added_lines(items):
+    """The lines to add to a page, {how many base lines come before them: [line, ...]}.
+
+    Each is made of the readings that were accepted for one line that only the suggester
+    has. If none were, there is no line to add.
+    """
+    by_line = {}
+    for item in sorted(items, key=lambda i: i["id"]):
+        by_line.setdefault(item["extra"], []).append(item)
+    added = {}
+    for (before, _), words in sorted(by_line.items()):
+        reading = " ".join(w["reading"] for w in words if w["reading"])
+        if reading:
+            line = words[0]["context"]
+            added.setdefault(before, []).append(line[:len(line) - len(line.lstrip())] + reading)
+    return added
+
+
 def load_verdicts(folder, problems):
     """This page's items, each with the `reading` to put in, its `source` and `note`.
 
@@ -310,15 +337,20 @@ def report(job):
         if (folder / "diffs.json").exists():
             by_page[n] = load_verdicts(folder, problems)
 
+    sugg = {n: l for n, _, l in load_text(job / "suggester.txt") if n is not None}
     out, rows = [], []
     for n, marker, lines in load_text(job / "base.txt"):
         if marker is not None:
             out.append(marker)
         items = by_page.get(n, [])
         rows += [{**i, "base": i["etext"], "suggester": i["ocr"]} for i in items]
+        extra = {i["id"]: i["extra"] for i in page_diffs(n, lines, sugg[n]) if "extra" in i} if items else {}
+        added = added_lines([{**i, "extra": extra[i["id"]]} for i in items if i["id"] in extra])
+        out += added.get(0, [])
         for number, line in enumerate(lines, 1):
-            here = [i for i in items if i["line"] == number]
+            here = [i for i in items if i["line"] == number and i["id"] not in extra]
             out.append(rebuild_line(line, here) if here else line)
+            out += added.get(number, [])
     (job / "reconciled.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
     write_report(job / "report.tsv", COLUMNS, rows)
 
